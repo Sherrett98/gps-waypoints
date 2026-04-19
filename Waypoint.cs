@@ -1,6 +1,6 @@
 namespace StarterCode_WayPoints
 {
-    public class Waypoint
+    public class WayPoint
     {
         private string name;
         private string code;
@@ -8,7 +8,7 @@ namespace StarterCode_WayPoints
         private string longitude;
         private int elevation;
         private string description;
-        public Waypoint(string name, string code, string latitude, string longitude, int elevation, string description)
+        public WayPoint(string name, string code, string latitude, string longitude, int elevation, string description)
         {
             this.name = name;
             this.code = code;
