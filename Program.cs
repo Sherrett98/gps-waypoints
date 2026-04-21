@@ -23,6 +23,8 @@ namespace StarterCode_WayPoints
             string[] linesInFile = File.ReadAllLines(fileName); //Read whole file into array of string
             int lineNumber = 0;
 
+            WayPointArray allWaypoints = new WayPointArray(linesInFile.Length);
+
             foreach (string line in linesInFile) //take each line string from the file one at a time
             {
                 lineNumber++; //increment the current line number
@@ -39,6 +41,8 @@ namespace StarterCode_WayPoints
                     string description = buildDescription(featuresInLine);
 
                     WayPoint wayPoint = new WayPoint(name, code, latitude, longitude, elevation, description);
+
+                    allWaypoints.addWayPoint(wayPoint);
 
                     Console.WriteLine("Created waypoint: " + wayPoint.getName());
                 }
