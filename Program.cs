@@ -44,7 +44,7 @@ namespace StarterCode_WayPoints
 
                     allWaypoints.addWayPoint(wayPoint);
 
-                    Console.WriteLine("Created waypoint: " + wayPoint.getName());
+                    Console.WriteLine(wayPoint.ToString());
                 }
             }
         }

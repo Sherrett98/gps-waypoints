@@ -42,6 +42,10 @@ namespace StarterCode_WayPoints
         {
             return description;
         }
+        public override string ToString()
+        {
+            return "{ " + name + ", " + code + ", pos[" + longitude + "," + latitude + "], h:" + elevation + "m, " + description + " }";
+        }
     }
 }
 
