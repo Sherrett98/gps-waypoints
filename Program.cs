@@ -44,9 +44,19 @@ namespace StarterCode_WayPoints
 
                     allWaypoints.addWayPoint(wayPoint);
                 }
-            } allWaypoints.viewAllWayPoints();
-        }
+            }
+            allWaypoints.viewAllWayPoints();
 
+            WayPoint wayPointToSeach = allWaypoints.searchAllWayPoints("Wrexham");
+            if (wayPointToSeach != null)
+            {
+                Console.WriteLine("Found: " + wayPointToSeach.ToString());
+            }
+            else
+            {
+                Console.WriteLine("Waypoint not found");
+            }
+        }
         static void displayWayPoint(string name, string code, string latitude, string longitude, int elevation, string description)
         {
             Console.Write("WayPoint: " + name + ",Code:" + code);

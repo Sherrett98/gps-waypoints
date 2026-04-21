@@ -18,8 +18,19 @@ namespace StarterCode_WayPoints
         {
             for (int i = 0; i < count; i++)
             {
-                 Console.WriteLine(waypoints[i]);
+                Console.WriteLine(waypoints[i]);
             }
+        }
+        public WayPoint searchAllWayPoints(string search)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (waypoints[i].getName() == search)
+                {
+                    return waypoints[i];
+                }
+            }
+            return null;
         }
     }
 }
