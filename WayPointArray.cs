@@ -13,5 +13,13 @@ namespace StarterCode_WayPoints
             waypoints[count] = wayPoint;
             count = count + 1;
         }
+
+        public void viewAllWayPoints()
+        {
+            for (int i = 0; i < count; i++)
+            {
+                 Console.WriteLine(waypoints[i]);
+            }
+        }
     }
 }

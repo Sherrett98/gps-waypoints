@@ -43,10 +43,8 @@ namespace StarterCode_WayPoints
                     WayPoint wayPoint = new WayPoint(name, code, latitude, longitude, elevation, description);
 
                     allWaypoints.addWayPoint(wayPoint);
-
-                    Console.WriteLine(wayPoint.ToString());
                 }
-            }
+            } allWaypoints.viewAllWayPoints();
         }
 
         static void displayWayPoint(string name, string code, string latitude, string longitude, int elevation, string description)
