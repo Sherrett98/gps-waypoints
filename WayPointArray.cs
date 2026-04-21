@@ -3,11 +3,15 @@ namespace StarterCode_WayPoints
     public class WayPointArray
     {
         private WayPoint[] waypoints;
-        private int count;
-        public WayPointArray(int size)
+        private int count = 0;
+        public WayPointArray(int arraySize)
         {
-            waypoints = new WayPoint[size];
-            count = 0;
+            waypoints = new WayPoint[arraySize];
+        }
+        public void addWayPoint(WayPoint wayPoint)
+        {
+            waypoints[count] = wayPoint;
+            count = count + 1;
         }
     }
 }
