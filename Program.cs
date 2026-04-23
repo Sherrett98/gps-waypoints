@@ -10,7 +10,20 @@ namespace StarterCode_WayPoints
 
         static void Main(string[] args)
         {
-            readDisplayFileWayPoints(FILE_PATH + fileName);
+           // readDisplayFileWayPoints(FILE_PATH + fileName);
+
+            WayPoint wp1 = new WayPoint ("Wrexham", "WRX" , "0" , "0" , 0 , "TEST");
+            WayPoint wp2 = new WayPoint ("Manchester", "MAN" , "0" , "0" , 0 , "TEST");
+
+            RouteNode rn1 = new RouteNode (wp1);
+            RouteNode rn2 = new RouteNode (wp2);
+
+            rn1.setNext(rn2);
+
+            Console.WriteLine(rn1.getNext() !=null);
+
+            Console.ReadLine();
+
             //To Do : Add your test code here to show that each criteria you attempted is working
             //2. Display all waypoints in array
             //3. Create a route and display a route
