@@ -9,6 +9,11 @@ namespace StarterCode_WayPoints
             data = wayPoint;
             next = null;
         }
+        public RouteNode(WayPoint wayPoint, RouteNode node)
+        {
+            data = wayPoint;
+            next = node;
+        }
         public WayPoint getData()
         {
             return data;
