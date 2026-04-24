@@ -14,13 +14,17 @@ namespace StarterCode_WayPoints
 
             WayPoint wp1 = new WayPoint ("Wrexham", "WRX" , "0" , "0" , 0 , "TEST");
             WayPoint wp2 = new WayPoint ("Manchester", "MAN" , "0" , "0" , 0 , "TEST");
+            
+            Route test = new Route ("TEST");
 
-            RouteNode rn1 = new RouteNode (wp1);
-            RouteNode rn2 = new RouteNode (wp2);
+            test.displayRoute();
 
-            rn1.setNext(rn2);
+            test.addFront(wp2);
+            test.displayRoute();
 
-            Console.WriteLine(rn1.getNext() !=null);
+            test.addEnd(wp1);
+            test.addEnd(wp2);
+            test.displayRoute();
 
             Console.ReadLine();
 

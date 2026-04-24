@@ -32,5 +32,20 @@ namespace StarterCode_WayPoints
             }
             current.setNext(newNode);
         }
+        public void displayRoute()
+        {
+            if (head == null)
+            {
+                Console.WriteLine("Current list is empty");
+                return;
+            }
+            RouteNode current = head;
+
+            while (current != null)
+            {
+                Console.WriteLine(current.getData());
+                current = current.getNext();
+            }
+        }
     }
 }
