@@ -10,10 +10,27 @@ namespace StarterCode_WayPoints
             name = routeName;
             head = null;
         }
-
         public void addFront(WayPoint wayPoint)
         {
             head = new RouteNode(wayPoint, head);
+        }
+
+        public void addEnd(WayPoint wayPoint)
+        {
+            RouteNode newNode = new RouteNode(wayPoint);
+
+            if (head == null)
+            {
+                head = newNode;
+                return;
+            }
+            RouteNode current = head;
+
+            while (current.getNext() != null)
+            {
+                current = current.getNext();
+            }
+            current.setNext(newNode);
         }
     }
 }
