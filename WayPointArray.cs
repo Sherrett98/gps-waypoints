@@ -21,7 +21,7 @@ namespace StarterCode_WayPoints
                 Console.WriteLine(waypoints[i]);
             }
         }
-        public WayPoint searchAllWayPoints(string search)
+        public WayPoint? searchAllWayPoints(string search)
         {
             for (int i = 0; i < count; i++)
             {

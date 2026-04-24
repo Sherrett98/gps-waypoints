@@ -60,7 +60,7 @@ namespace StarterCode_WayPoints
             }
             allWaypoints.viewAllWayPoints();
 
-            WayPoint wayPointToSeach = allWaypoints.searchAllWayPoints("Wrexham");
+            WayPoint? wayPointToSeach = allWaypoints.searchAllWayPoints("Wrexham");
             if (wayPointToSeach != null)
             {
                 Console.WriteLine("Found: " + wayPointToSeach.ToString());
