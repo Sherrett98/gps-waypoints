@@ -10,6 +10,12 @@ namespace StarterCode_WayPoints
             name = routeName;
             head = null;
         }
+
+        public Route()
+        {
+            name = "TEMPORARY ROUTE";
+            head = null;
+        }
         public void addFront(WayPoint wayPoint)
         {
             head = new RouteNode(wayPoint, head);
@@ -46,6 +52,21 @@ namespace StarterCode_WayPoints
                 Console.WriteLine(current.getData());
                 current = current.getNext();
             }
+        }
+        public void removeWayPoint(string searchName)
+        {
+            RouteNode? temporaryNode = head;
+            Route newList = new Route();
+
+            while (temporaryNode != null)
+            {
+                if (searchName.CompareTo(temporaryNode.getData().getName()) != 0)
+
+                    newList.addEnd(temporaryNode.getData());
+
+                temporaryNode = temporaryNode.getNext();
+            }
+            head = newList.head;
         }
     }
 }

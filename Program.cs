@@ -12,21 +12,41 @@ namespace StarterCode_WayPoints
         {
            // readDisplayFileWayPoints(FILE_PATH + fileName);
 
-            WayPoint wp1 = new WayPoint ("Wrexham", "WRX" , "0" , "0" , 0 , "TEST");
-            WayPoint wp2 = new WayPoint ("Manchester", "MAN" , "0" , "0" , 0 , "TEST");
+            WayPoint wp1 = new WayPoint ("Wrexham", "WRX" , "0" , "0" , 0 , "TEST1");
+            WayPoint wp2 = new WayPoint ("Manchester", "MAN" , "0" , "0" , 0 , "TEST1");
+            WayPoint wp3 = new WayPoint ("Wrexham", "WRX" , "0" , "0" , 0 , "TEST2");
+            WayPoint wp4 = new WayPoint ("Manchester", "MAN" , "0" , "0" , 0 , "TEST2");
+
+            // Testing adding node to front and end of linked list 
             
-            Route test = new Route ("TEST");
+            Route test1 = new Route ("TEST1");
 
-            test.displayRoute();
+            test1.displayRoute();
 
-            test.addFront(wp2);
-            test.displayRoute();
+            test1.addFront(wp2);
+            test1.displayRoute();
 
-            test.addEnd(wp1);
-            test.addEnd(wp2);
-            test.displayRoute();
+            test1.addEnd(wp1);
+            test1.addEnd(wp2);
+            test1.displayRoute();
 
             Console.ReadLine();
+
+            // Testing removal of node from linked list
+
+            Route test2 = new Route ("TEST2");
+
+            test2.addEnd(wp3);
+            test2.addEnd(wp4);
+            test2.addEnd(wp3);
+
+            test2.displayRoute();
+
+            test2.removeWayPoint("Manchester");
+
+            test2.displayRoute();
+
+            
 
             //To Do : Add your test code here to show that each criteria you attempted is working
             //2. Display all waypoints in array
