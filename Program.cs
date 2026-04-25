@@ -16,6 +16,8 @@ namespace StarterCode_WayPoints
             WayPoint wp2 = new WayPoint ("Manchester", "MAN" , "0" , "0" , 0 , "TEST1");
             WayPoint wp3 = new WayPoint ("Wrexham", "WRX" , "0" , "0" , 0 , "TEST2");
             WayPoint wp4 = new WayPoint ("Manchester", "MAN" , "0" , "0" , 0 , "TEST2");
+            WayPoint wp5 = new WayPoint ("Wrexham", "WRX" , "0" , "0" , 0 , "TEST3");
+            WayPoint wp6 = new WayPoint ("Manchester", "MAN" , "0" , "0" , 0 , "TEST3");
 
             // Testing adding node to front and end of linked list 
             
@@ -46,7 +48,25 @@ namespace StarterCode_WayPoints
 
             test2.displayRoute();
 
-            
+            // Testing inserting a node at a specified postion 
+
+            Route test3 = new Route ("TEST3");
+
+            test3.addEnd(wp5);
+            test3.addEnd(wp6);
+            test3.addEnd(wp6);
+
+            test3.addEnd(wp5);
+
+            test3.displayRoute();
+
+            test3.insertAtPosition(wp5,0);
+
+            test3.displayRoute();
+
+            test3.insertAtPosition(wp6,3);
+
+            test3.displayRoute();
 
             //To Do : Add your test code here to show that each criteria you attempted is working
             //2. Display all waypoints in array

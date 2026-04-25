@@ -79,9 +79,15 @@ namespace StarterCode_WayPoints
                 return;
             }
 
+            if (position <= 1)
+            {
+                addFront(wayPoint);
+                return;
+            }
+
             RouteNode current = head;
 
-            for (int i = 1; i < position; i++)
+            for (int i = 1; i < position - 1; i++)
             {
                 current = current.getNext();
             }
