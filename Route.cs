@@ -68,5 +68,25 @@ namespace StarterCode_WayPoints
             }
             head = newList.head;
         }
+
+        public void insertAtPosition(WayPoint wayPoint, int position)
+        {
+            RouteNode newNode = new RouteNode(wayPoint);
+
+            if (head == null)
+            {
+                head = newNode;
+                return;
+            }
+
+            RouteNode current = head;
+
+            for (int i = 1; i < position; i++)
+            {
+                current = current.getNext();
+            }
+            newNode.setNext(current.getNext());
+            current.setNext(newNode);
+        }
     }
 }
