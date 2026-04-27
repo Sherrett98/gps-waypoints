@@ -5,77 +5,81 @@ namespace StarterCode_WayPoints
     internal class Program
     {
         //directory containing file
-        static string FILE_PATH = ""; //set path to solution directory
+        static string FILE_PATH = "../../../"; //set path to solution directory
         static string fileName = "UK_waypoints.csv"; //file to read
 
         static void Main(string[] args)
         {
-           // readDisplayFileWayPoints(FILE_PATH + fileName);
+            Console.WriteLine("\n============== WAYPOINTS LOADED ==============\n"); 
 
-            WayPoint wp1 = new WayPoint ("Wrexham", "WRX" , "0" , "0" , 0 , "TEST1");
-            WayPoint wp2 = new WayPoint ("Manchester", "MAN" , "0" , "0" , 0 , "TEST1");
-            WayPoint wp3 = new WayPoint ("Wrexham", "WRX" , "0" , "0" , 0 , "TEST2");
-            WayPoint wp4 = new WayPoint ("Manchester", "MAN" , "0" , "0" , 0 , "TEST2");
-            WayPoint wp5 = new WayPoint ("Wrexham", "WRX" , "0" , "0" , 0 , "TEST3");
-            WayPoint wp6 = new WayPoint ("Manchester", "MAN" , "0" , "0" , 0 , "TEST3");
+            WayPointArray allWayPoints = readDisplayFileWayPoints(FILE_PATH + fileName);
+
+            WayPoint? wrexham = allWayPoints.searchAllWayPoints("Wrexham")!;
+            WayPoint? aylesbury = allWayPoints.searchAllWayPoints("Aylesbury")!;
+            WayPoint? fakenham = allWayPoints.searchAllWayPoints("Fakenham")!;
+            WayPoint? stafford = allWayPoints.searchAllWayPoints("Stafford")!;
+            WayPoint? scarborough = allWayPoints.searchAllWayPoints("Scarborough")!;
+            WayPoint? towcester = allWayPoints.searchAllWayPoints("Towcester")!;
 
             // Testing adding node to front and end of linked list 
+
+            Console.WriteLine ("\n============== TEST 1 ============== \naddFront/End \n");
             
             Route test1 = new Route ("TEST1");
-
+            
+            Console.WriteLine("--- Empty route ---\n");
             test1.displayRoute();
-
-            test1.addFront(wp2);
+            
+            Console.WriteLine("\n--- addFront ---\n");
+            test1.addFront(aylesbury);
             test1.displayRoute();
-
-            test1.addEnd(wp1);
-            test1.addEnd(wp2);
+            
+            Console.WriteLine("\n--- addEnd ---\n");
+            test1.addEnd(wrexham);
+            test1.addEnd(aylesbury);
             test1.displayRoute();
-
-            Console.ReadLine();
 
             // Testing removal of node from linked list
 
+            Console.WriteLine ("\n============== TEST 2 ============== \nremoveWayPoint \n");
+
             Route test2 = new Route ("TEST2");
+            
+            test2.addEnd(fakenham);
+            test2.addEnd(stafford);
+            test2.addEnd(fakenham);
 
-            test2.addEnd(wp3);
-            test2.addEnd(wp4);
-            test2.addEnd(wp3);
-
+            Console.WriteLine("--- initial route ---\n");
+            test2.displayRoute();
+            
+            Console.WriteLine("\n--- removeWayPoint ---\n");
+            test2.removeWayPoint("Stafford");
             test2.displayRoute();
 
-            test2.removeWayPoint("Manchester");
+            // Testing inserting node at a specified postion 
 
-            test2.displayRoute();
-
-            // Testing inserting a node at a specified postion 
+            Console.WriteLine ("\n============== TEST 3 ============== \ninsertAtPosition \n");
 
             Route test3 = new Route ("TEST3");
 
-            test3.addEnd(wp5);
-            test3.addEnd(wp6);
-            test3.addEnd(wp6);
-
-            test3.addEnd(wp5);
-
+            test3.addEnd(scarborough);
+            test3.addEnd(towcester);
+            test3.addEnd(towcester);
+            test3.addEnd(scarborough);
+            
+            Console.WriteLine("--- initial route ---\n");
             test3.displayRoute();
-
-            test3.insertAtPosition(wp5,0);
-
+            
+            Console.WriteLine("\n--- insertAtPosition ---\n");
+            test3.insertAtPosition(scarborough,0);
             test3.displayRoute();
-
-            test3.insertAtPosition(wp6,3);
-
+            
+            Console.WriteLine("\n--- insertAtPosition ---\n");
+            test3.insertAtPosition(towcester,3);
             test3.displayRoute();
-
-            //To Do : Add your test code here to show that each criteria you attempted is working
-            //2. Display all waypoints in array
-            //3. Create a route and display a route
-            //4. insert a waypoint in a specific place route - display edited route
-            //5. remove a waypoint - display edited route
         }
 
-        static void readDisplayFileWayPoints(string fileName)
+        static WayPointArray readDisplayFileWayPoints(string fileName)
         {
             string[] linesInFile = File.ReadAllLines(fileName); //Read whole file into array of string
             int lineNumber = 0;
@@ -100,6 +104,7 @@ namespace StarterCode_WayPoints
                     WayPoint wayPoint = new WayPoint(name, code, latitude, longitude, elevation, description);
 
                     allWaypoints.addWayPoint(wayPoint);
+                    
                 }
             }
             allWaypoints.viewAllWayPoints();
@@ -113,6 +118,7 @@ namespace StarterCode_WayPoints
             {
                 Console.WriteLine("Waypoint not found");
             }
+            return allWaypoints;
         }
         static void displayWayPoint(string name, string code, string latitude, string longitude, int elevation, string description)
         {
