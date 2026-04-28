@@ -20,6 +20,7 @@ namespace StarterCode_WayPoints
             WayPoint? stafford = allWayPoints.searchAllWayPoints("Stafford")!;
             WayPoint? scarborough = allWayPoints.searchAllWayPoints("Scarborough")!;
             WayPoint? towcester = allWayPoints.searchAllWayPoints("Towcester")!;
+            WayPoint? york = allWayPoints.searchAllWayPoints("York")!;
 
             // Testing adding node to front and end of linked list 
 
@@ -66,16 +67,21 @@ namespace StarterCode_WayPoints
             test3.addEnd(towcester);
             test3.addEnd(towcester);
             test3.addEnd(scarborough);
+            test3.addEnd(york);
 
             Console.WriteLine("--- initial route ---\n");
             test3.displayRoute();
 
             Console.WriteLine("\n--- insertAtPosition ---\n");
-            test3.insertAtPosition(scarborough, 0);
+            test3.insertAtPosition(scarborough, 3);
             test3.displayRoute();
 
             Console.WriteLine("\n--- insertAtPosition ---\n");
-            test3.insertAtPosition(towcester, 3);
+            test3.insertAtPosition(towcester, 500);
+            test3.displayRoute();
+
+            Console.WriteLine("\n--- insertAtPosition ---\n");
+            test3.insertAtPosition(york, 0);
             test3.displayRoute();
         }
 

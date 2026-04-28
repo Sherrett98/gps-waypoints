@@ -85,6 +85,7 @@ namespace StarterCode_WayPoints
         // Inserts a new node at a specific position in the list 
         // Uses a for loop to walk the list until it finds the node before the target position, then puts the new node in the requested position
         // If a number <= 1 is entered it uses the addFront method
+        // If the position is bigger than the list, the new node is added to the end
         public void insertAtPosition(WayPoint wayPoint, int position)
         {
             RouteNode newNode = new RouteNode(wayPoint);
@@ -103,7 +104,7 @@ namespace StarterCode_WayPoints
 
             RouteNode current = head;
 
-            for (int i = 1; i < position - 1; i++)
+            for (int i = 1; i < position - 1 && current.getNext() != null; i++)
             {
                 current = current.getNext()!;
             }
