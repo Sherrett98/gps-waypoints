@@ -1,6 +1,6 @@
 namespace StarterCode_WayPoints
 {
-    //Stores all WayPoints loaded from the CSV in an array
+    // Stores all WayPoints loaded from the CSV in an array
     public class WayPointArray
     {
         private WayPoint[] waypoints;
