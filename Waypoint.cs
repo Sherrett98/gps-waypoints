@@ -1,5 +1,6 @@
 namespace StarterCode_WayPoints
 {
+    // Represents a single WayPoint 
     public class WayPoint
     {
         private string name;
@@ -8,6 +9,8 @@ namespace StarterCode_WayPoints
         private string longitude;
         private int elevation;
         private string description;
+
+        // Constructor
         public WayPoint(string name, string code, string latitude, string longitude, int elevation, string description)
         {
             this.name = name;
@@ -17,31 +20,34 @@ namespace StarterCode_WayPoints
             this.elevation = elevation;
             this.description = description;
         }
+
         //Getters
         public string getName()
         {
             return name;
         }
-        public string getcode()
+        public string getCode()
         {
             return code;
         }
-        public string getlatitude()
+        public string getLatitude()
         {
             return latitude;
         }
-        public string getlongitude()
+        public string getLongitude()
         {
             return longitude;
         }
-        public int getelevation()
+        public int getElevation()
         {
             return elevation;
         }
-        public string getdescription()
+        public string getDescription()
         {
             return description;
         }
+
+        // Formats the WayPoint as specified 
         public override string ToString()
         {
             return "{ " + name + ", " + code + ", pos[" + longitude + "," + latitude + "], h:" + elevation + "m, " + description + " }";
