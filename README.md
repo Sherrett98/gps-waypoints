@@ -4,15 +4,15 @@ For formatting reference: https://docs.github.com/en/get-started/writing-on-gith
 
 ## Overview
 
-Backend application which reads UK WayPoints from a CSV file, stores them in an array and uses a linked list to manage routes of collective WayPoints. 
+Backend application which reads UK WayPoints from a CSV file, stores them in an array and uses a linked list to manage routes of collective WayPoints
 
 ## Classes 
 
-**WayPoint**: Represents a single WayPoint 
-**WayPointArray**: Stores all WayPoints loaded from the CSV in an array
-**RouteNode**: Represents a node in the linked list which holds a WayPoint and points to the next node
-**Route**: Represents a route as a linked list of WayPoints
-**Program**: Loads the CSV and runs tests demonstrating each Route method
+- **WayPoint**: Represents a single WayPoint 
+- **WayPointArray**: Stores all WayPoints loaded from the CSV in an array
+- **RouteNode**: Represents a node in the linked list which holds a WayPoint and points to the next node
+- **Route**: Represents a route as a linked list of WayPoints
+- **Program**: Loads the CSV and runs tests demonstrating each Route method
 
 ## Design
 
