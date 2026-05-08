@@ -23,7 +23,7 @@ namespace StarterCode_WayPoints
         // Adds a new node to the front of the linked list, making it the new head
         public void addFront(WayPoint wayPoint)
         {
-            head = new RouteNode(wayPoint, head!);
+            head = new RouteNode(wayPoint, head);
         }
 
         // Adds a new node to the end of the linked list. If the list is empty it makes the new node the head  
@@ -108,7 +108,7 @@ namespace StarterCode_WayPoints
             {
                 current = current.getNext()!;
             }
-            newNode.setNext(current.getNext()!);
+            newNode.setNext(current.getNext());
             current.setNext(newNode);
         }
     }

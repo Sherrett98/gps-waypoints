@@ -1,10 +1,8 @@
 # 6G7V0008 Algorithms & Data Structures: WayPoints 
 
-For formatting reference: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
-
 ## Overview
 
-Backend application which reads UK WayPoints from a CSV file, stores them in an array and uses a linked list to manage routes of collective WayPoints
+Backend application which reads UK WayPoints from a CSV file, stores them in an array and uses a linked list to manage routes
 
 ## Classes 
 

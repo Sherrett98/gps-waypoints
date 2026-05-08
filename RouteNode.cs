@@ -14,7 +14,7 @@ namespace StarterCode_WayPoints
         }
 
         // Constructor which makes a node with a reference to the next node in the list
-        public RouteNode(WayPoint wayPoint, RouteNode node)
+        public RouteNode(WayPoint wayPoint, RouteNode? node)
         {
             data = wayPoint;
             next = node;
@@ -33,7 +33,7 @@ namespace StarterCode_WayPoints
         {
             return next;
         }
-        public void setNext(RouteNode node)
+        public void setNext(RouteNode? node)
         {
             next = node;
         }

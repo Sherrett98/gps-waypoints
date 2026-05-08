@@ -14,13 +14,13 @@ namespace StarterCode_WayPoints
 
             WayPointArray allWayPoints = readDisplayFileWayPoints(FILE_PATH + fileName);
 
-            WayPoint? wrexham = allWayPoints.searchAllWayPoints("Wrexham")!;
-            WayPoint? aylesbury = allWayPoints.searchAllWayPoints("Aylesbury")!;
-            WayPoint? fakenham = allWayPoints.searchAllWayPoints("Fakenham")!;
-            WayPoint? stafford = allWayPoints.searchAllWayPoints("Stafford")!;
-            WayPoint? scarborough = allWayPoints.searchAllWayPoints("Scarborough")!;
-            WayPoint? towcester = allWayPoints.searchAllWayPoints("Towcester")!;
-            WayPoint? york = allWayPoints.searchAllWayPoints("York")!;
+            WayPoint wrexham = allWayPoints.searchAllWayPoints("Wrexham")!;
+            WayPoint aylesbury = allWayPoints.searchAllWayPoints("Aylesbury")!;
+            WayPoint fakenham = allWayPoints.searchAllWayPoints("Fakenham")!;
+            WayPoint stafford = allWayPoints.searchAllWayPoints("Stafford")!;
+            WayPoint scarborough = allWayPoints.searchAllWayPoints("Scarborough")!;
+            WayPoint towcester = allWayPoints.searchAllWayPoints("Towcester")!;
+            WayPoint york = allWayPoints.searchAllWayPoints("York")!;
 
             // Testing adding node to front and end of linked list 
 
@@ -114,10 +114,10 @@ namespace StarterCode_WayPoints
             }
             allWaypoints.viewAllWayPoints();
 
-            WayPoint? wayPointToSeach = allWaypoints.searchAllWayPoints("Wrexham");
-            if (wayPointToSeach != null)
+            WayPoint? wayPointToSearch = allWaypoints.searchAllWayPoints("Wrexham");
+            if (wayPointToSearch != null)
             {
-                Console.WriteLine("Found: " + wayPointToSeach.ToString());
+                Console.WriteLine("Found: " + wayPointToSearch.ToString());
             }
             else
             {
